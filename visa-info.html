@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vietnam Visa Information - VietVoyage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2">
+        <i class="fa-solid fa-plane text-3xl text-orange-600"></i>
+        <h1 class="text-2xl font-bold">VietVoyage</h1>
+      </a>
+      <a href="index.html" class="text-orange-600 font-medium">← Back to Tours</a>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <h1 class="text-4xl font-bold mb-8">Vietnam Visa Rules for Foreign Travelers</h1>
+    
+    <div class="prose max-w-none">
+      <h2 class="text-2xl font-semibold mt-10 mb-4">1. Visa Exemption (Visa-Free)</h2>
+      <p>Many nationalities enjoy visa-free entry for tourism:</p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>45 days</strong>: UK, France, Germany, Italy, Spain, Japan, South Korea, and many EU countries.</li>
+        <li><strong>30 days</strong>: ASEAN countries, Australia, US (check current list).</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold mt-10 mb-4">2. e-Visa (Recommended)</h2>
+      <p>Available to all nationalities. 90 days, single/multiple entry. Apply at <a href="https://evisa.gov.vn" target="_blank" class="text-orange-600">evisa.gov.vn</a>.</p>
+
+      <h2 class="text-2xl font-semibold mt-10 mb-4">3. New Pre-Arrival Declaration</h2>
+      <p>Mandatory at major airports. Complete online before arrival.</p>
+    </div>
+
+    <div class="mt-12 bg-white p-8 rounded-3xl shadow">
+      <h3 class="font-semibold text-xl mb-6">Quick Visa Checker</h3>
+      <select id="nationality" class="border rounded-xl px-6 py-4 w-full max-w-md">
+        <option value="">Select your nationality</option>
+        <option value="US">United States</option>
+        <option value="UK">United Kingdom</option>
+        <option value="AU">Australia</option>
+        <option value="DE">Germany</option>
+      </select>
+      <button onclick="checkVisa()" class="mt-6 bg-orange-600 text-white px-8 py-4 rounded-2xl">Check Requirements</button>
+      <div id="visaResult" class="mt-6"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkVisa() {
+      const nat = document.getElementById('nationality').value;
+      let result = '';
+      if (nat === 'US') result = '30 days visa-free (confirm latest). e-Visa recommended for longer stays.';
+      else if (nat === 'UK') result = '45 days visa-free. Great for most tours!';
+      else result = 'Check official e-Visa portal for your nationality.';
+      document.getElementById('visaResult').innerHTML = `<p class="text-green-600 font-medium">${result}</p>`;
+    }
+  </script>
+</body>
+</html>

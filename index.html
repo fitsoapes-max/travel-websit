@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VietVoyage - Vietnam Tours for International Travelers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://source.unsplash.com/random/1600x900/?halong-bay'); background-size: cover; }
+    .deal-card { transition: all 0.3s; }
+    .deal-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-plane text-3xl text-orange-600"></i>
+        <h1 class="text-2xl font-bold text-gray-900">VietVoyage</h1>
+      </div>
+      <div class="hidden md:flex gap-8 text-gray-700">
+        <a href="#" class="hover:text-orange-600 font-medium">Tours</a>
+        <a href="#" class="hover:text-orange-600 font-medium">Destinations</a>
+        <a href="#" class="hover:text-orange-600 font-medium">Deals</a>
+        <a href="#" class="hover:text-orange-600 font-medium">Blog</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleLanguage()" class="px-4 py-2 text-sm border rounded-full hover:bg-gray-100">🇬🇧 EN</button>
+        <button class="bg-orange-600 text-white px-6 py-2 rounded-full font-medium hover:bg-orange-700">My Trips</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-bg h-screen flex items-center text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl md:text-6xl font-bold mb-6">Discover Vietnam Your Way</h2>
+      <p class="text-xl mb-8">Unforgettable tours, Halong Bay cruises, and cultural adventures for international travelers</p>
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-2 flex">
+        <input id="searchInput" type="text" placeholder="Search Vietnam tours (Hanoi, Hoi An, Halong...)" 
+               class="flex-1 px-6 py-4 text-gray-900 rounded-3xl focus:outline-none">
+        <button onclick="performSearch()" class="bg-orange-600 text-white px-10 rounded-3xl font-medium">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="flex flex-wrap gap-4 items-center bg-white p-6 rounded-3xl shadow">
+      <div>
+        <label class="block text-sm text-gray-500 mb-1">Duration</label>
+        <select id="durationFilter" onchange="filterDeals()" class="border rounded-xl px-4 py-3 w-40">
+          <option value="">Any</option>
+          <option value="7">7-10 days</option>
+          <option value="11">11-15 days</option>
+          <option value="16">16+ days</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500 mb-1">Price (USD)</label>
+        <select id="priceFilter" onchange="filterDeals()" class="border rounded-xl px-4 py-3 w-40">
+          <option value="">Any</option>
+          <option value="1000">$1,000 - $2,000</option>
+          <option value="2000">$2,000 - $3,500</option>
+          <option value="3500">$3,500+</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500 mb-1">Style</label>
+        <select id="styleFilter" onchange="filterDeals()" class="border rounded-xl px-4 py-3 w-40">
+          <option value="">All</option>
+          <option value="Small Group">Small Group</option>
+          <option value="Luxury">Luxury</option>
+          <option value="Adventure">Adventure</option>
+        </select>
+      </div>
+      <button onclick="resetFilters()" class="ml-auto text-orange-600 font-medium">Reset Filters</button>
+    </div>
+  </div>
+
+  <!-- Results Header -->
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-semibold mb-2">Vietnam Travel Deals for Foreign Visitors</h2>
+    <p class="text-gray-600" id="resultsCount">Showing 12 experiences</p>
+  </div>
+
+  <!-- Deals Grid -->
+  <div id="dealsContainer" class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-white text-xl mb-4">VietVoyage</h3>
+        <p>Curated tours for international travelers exploring Vietnam.</p>
+      </div>
+      <div>
+        <h4 class="text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Halong Bay Cruises</a></li>
+          <li><a href="#" class="hover:text-white">Hanoi & North Vietnam</a></li>
+          <li><a href="#" class="hover:text-white">Hoi An & Central</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white mb-3">Support</h4>
+        <p>+84 123 456 789<br>hello@vietvoyage.travel</p>
+      </div>
+      <div>
+        <h4 class="text-white mb-3">For Foreigners</h4>
+        <p>Visa info • English-speaking guides • International flights add-on</p>
+      </div>
+    </div>
+    <div class="text-center text-sm mt-12 border-t border-gray-800 pt-8">
+      © 2026 VietVoyage • Made for travelers discovering Vietnam
+    </div>
+  </footer>
+
+  <script>
+    // Sample Deals Data
+    const deals = [
+      {
+        id: 1,
+        title: "10-Day Highlights of Vietnam",
+        location: "Hanoi • Ha Long Bay • Hoi An • Ho Chi Minh City",
+        duration: 10,
+        price: 1899,
+        style: "Small Group",
+        rating: 4.8,
+        reviews: 245,
+        image: "https://source.unsplash.com/random/600x400/?halong-bay",
+        badge: "Bestseller"
+      },
+      {
+        id: 2,
+        title: "14-Day Luxury Vietnam Escape",
+        location: "Hanoi • Pu Luong • Hoi An • Mekong Delta",
+        duration: 14,
+        price: 3299,
+        style: "Luxury",
+        rating: 4.9,
+        reviews: 98,
+        image: "https://source.unsplash.com/random/600x400/?hoi-an",
+        badge: "New"
+      },
+      {
+        id: 3,
+        title: "8-Day Northern Adventure",
+        location: "Hanoi • Ha Giang • Sapa",
+        duration: 8,
+        price: 1299,
+        style: "Adventure",
+        rating: 4.7,
+        reviews: 167,
+        image: "https://source.unsplash.com/random/600x400/?sapa-rice",
+        badge: ""
+      },
+      {
+        id: 4,
+        title: "Vietnam & Cambodia Discovery",
+        location: "Vietnam + Cambodia",
+        duration: 15,
+        price: 2699,
+        style: "Small Group",
+        rating: 4.6,
+        reviews: 312,
+        image: "https://source.unsplash.com/random/600x400/?angkor-wat",
+        badge: "Popular"
+      }
+    ];
+
+    function renderDeals(filteredDeals) {
+      const container = document.getElementById('dealsContainer');
+      container.innerHTML = '';
+      
+      filteredDeals.forEach(deal => {
+        const cardHTML = `
+          <div class="deal-card bg-white rounded-3xl overflow-hidden border border-gray-100">
+            <div class="relative">
+              <img src="${deal.image}" alt="${deal.title}" class="w-full h-56 object-cover">
+              ${deal.badge ? `<span class="absolute top-4 left-4 bg-orange-600 text-white text-xs px-3 py-1 rounded-full">${deal.badge}</span>` : ''}
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-semibold text-xl leading-tight">${deal.title}</h3>
+                <div class="text-right">
+                  <span class="text-2xl font-bold text-orange-600">$${deal.price}</span>
+                  <span class="text-xs text-gray-500 block">per person</span>
+                </div>
+              </div>
+              <p class="text-gray-600 text-sm mb-4">${deal.location}</p>
+              <div class="flex items-center gap-2 text-sm mb-6">
+                <span class="bg-gray-100 px-3 py-1 rounded-full">${deal.duration} days</span>
+                <span class="bg-gray-100 px-3 py-1 rounded-full">${deal.style}</span>
+                <span class="flex items-center gap-1 ml-auto">
+                  <i class="fa-solid fa-star text-yellow-500"></i> ${deal.rating} (${deal.reviews})
+                </span>
+              </div>
+              <button onclick="viewDetails(${deal.id})" 
+                      class="w-full bg-gray-900 hover:bg-black text-white py-4 rounded-2xl font-medium">
+                View Full Package
+              </button>
+            </div>
+          </div>
+        `;
+        container.innerHTML += cardHTML;
+      });
+      
+      document.getElementById('resultsCount').textContent = `Showing ${filteredDeals.length} experiences`;
+    }
+
+    function filterDeals() {
+      const durationVal = document.getElementById('durationFilter').value;
+      const priceVal = document.getElementById('priceFilter').value;
+      const styleVal = document.getElementById('styleFilter').value;
+      
+      let filtered = deals;
+      
+      if (durationVal) {
+        const minDays = parseInt(durationVal);
+        filtered = filtered.filter(d => d.duration >= minDays);
+      }
+      
+      if (priceVal) {
+        const minPrice = parseInt(priceVal);
+        filtered = filtered.filter(d => d.price >= minPrice);
+      }
+      
+      if (styleVal) {
+        filtered = filtered.filter(d => d.style === styleVal);
+      }
+      
+      renderDeals(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('durationFilter').value = '';
+      document.getElementById('priceFilter').value = '';
+      document.getElementById('styleFilter').value = '';
+      renderDeals(deals);
+    }
+
+    function performSearch() {
+      const term = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!term) return renderDeals(deals);
+      
+      const filtered = deals.filter(d => 
+        d.title.toLowerCase().includes(term) || 
+        d.location.toLowerCase().includes(term)
+      );
+      renderDeals(filtered);
+    }
+
+    function viewDetails(id) {
+      const deal = deals.find(d => d.id === id);
+      if (!deal) return;
+      alert(`Opening details for: ${deal.title}\\n\\nPrice: $${deal.price}\\nDuration: ${deal.duration} days\\n\\n(In a real site, this would open a modal or new page with full itinerary, inclusions, flights info, and booking form.)`);
+    }
+
+    function toggleLanguage() {
+      alert("Language switcher (English / Vietnamese / others) would go here.");
+    }
+
+    window.onload = () => {
+      renderDeals(deals);
+    };
+  </script>
+</body>
+</html>
